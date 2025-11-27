@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Samran Clinical Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      
+      /* Force light theme for inputs to avoid Windows Dark Mode issues */
+      input, select, textarea {
+        background-color: #ffffff !important;
+        color: #0f172a !important; /* slate-900 */
+        border-color: #e2e8f0;
+      }
+      
+      /* Ensure placeholder text is visible */
+      ::placeholder {
+        color: #94a3b8 !important; /* slate-400 */
+        opacity: 1;
+      }
+      
+      @media print {
+        /* General Print Styles (A4/Standard) */
+        .no-print {
+          display: none !important;
+        }
+        
+        /* Reset layout for printing to ensure full page content is visible */
+        body, #root, main, div {
+          height: auto !important;
+          overflow: visible !important;
+        }
+
+        /* Thermal Printer Styles - Only applied when body has 'print-mode-receipt' class */
+        body.print-mode-receipt @page {
+          margin: 0;
+          size: 58mm auto; 
+        }
+        
+        body.print-mode-receipt * {
+          visibility: hidden;
+        }
+        
+        body.print-mode-receipt #printable-prescription, 
+        body.print-mode-receipt #printable-prescription * {
+          visibility: visible;
+        }
+        
+        body.print-mode-receipt #printable-prescription {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 58mm;
+          min-height: 100vh;
+          font-size: 15px;
+          /* Narrowed padding for maximum width usage on 58mm */
+          padding: 0; 
+          color: black;
+          background: white;
+          overflow: visible;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "html2canvas": "https://jspm.dev/html2canvas"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

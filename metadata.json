@@ -1,0 +1,5 @@
+{
+  "name": "Dr. Samran Clinical Assistant",
+  "description": "A comprehensive medical practice management tool for General Practitioners. Features include disease review by system, pharmacy guide, AI-assisted diagnosis and prescription generation (58mm POS ready), medical calculators, and patient record management.",
+  "requestFramePermissions": []
+}
